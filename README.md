@@ -18,7 +18,7 @@ NORE is a fictional gallery created for this design study. It is not a real gall
 |---|---|
 | **Brand** | NORE |
 | **Persona** | bluechip |
-| **Live Site (planned)** | `design.art-gallery-bluechip.riumu.net` |
+| **Live Site** | [design.art-gallery-bluechip.riumu.net](https://design.art-gallery-bluechip.riumu.net/) |
 
 ## Design Concept
 
@@ -64,7 +64,7 @@ This repository is one of four design studies under the **art-gallery persona se
 | digital | HEX | Terminal, Web3 native |
 | institutional | MASS | Scholarly, multilingual |
 
-Navigator: [art-gallery](../README.md)
+Navigator: [design showroom](https://design-showroom.riumu.net/)
 
 ---
 
@@ -84,7 +84,7 @@ NORE は本デザイン研究のために作成した架空ギャラリーです
 |---|---|
 | **ブランド** | NORE |
 | **ペルソナ** | bluechip |
-| **公開URL（予定）** | `design.art-gallery-bluechip.riumu.net` |
+| **公開URL** | [design.art-gallery-bluechip.riumu.net](https://design.art-gallery-bluechip.riumu.net/) |
 
 ## デザインコンセプト
 
@@ -107,4 +107,4 @@ NORE は本デザイン研究のために作成した架空ギャラリーです
 ## シリーズ
 
 このリポジトリはアートギャラリー・ペルソナシリーズ4作のうちの1つ。
-ナビゲーターページ: [art-gallery](../README.md)
+ナビゲーターページ: [デザインショールーム](https://design-showroom.riumu.net/)
