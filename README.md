@@ -22,11 +22,13 @@ NORE is a fictional gallery created for this design study. It is not a real gall
 
 ## Design Concept
 
-- **Color**: Pure museum white `#FFFFFF` × ink black `#1A1A1A` × deep oxblood `#5C1A1B` (accent only)
-- **Typography**: Bodoni Moda (display, Didone) × Inter (body)
+- **Color**: Pure museum white `#FFFFFF` × ink black `#1A1A1A` × deep oxblood `#5C1A1B` (accent only). Small type is `#5E5E5E` (6.5:1); the pale grey `#B8B8B8` is for hairlines and dots, never for type
+- **Typography**: Bodoni Moda with its true italic (display, Didone, optical size held at 20 so the hairlines survive) × Inter (body 16px, labels 12–13px)
 - **Aesthetic**: Museum-grade white cube × single-work hero × scroll-driven zoom-out
-- **UX**: Five-item nav, no cart, no price, no flashy motion. Enquire is a separate page — no modal.
-- **Caption style**: Side-rotated 90° museum-label format.
+- **UX**: Four-item nav (on a phone, "Menu" opens a white wall with the names only), no cart, no price, no flashy motion. Enquire is a section of its own — no modal. Two buttons only, 14px in a 46px box, no radius
+- **Caption style**: Side-rotated 90° museum-label format in 13px ink; two level lines above the work on a phone.
+- **Motion**: The hanging line — stop at an artist and a hairline is drawn from the left, then the work appears on that line and stays still.
+- **Photos**: Works are pictures that cannot be traced to a real artist, mostly abstract close-ups (paint, paper, stone, metal, thread, light). Every picture is checked by eye against the artist's medium, and no picture is used twice.
 
 ## Tech Stack
 
@@ -88,11 +90,13 @@ NORE は本デザイン研究のために作成した架空ギャラリーです
 
 ## デザインコンセプト
 
-- **カラー**: ピュア museum white × インクブラック × ディープ・オックスブラッド（アクセントのみ）
-- **フォント**: Bodoni Moda（Didone系見出し）× Inter（本文）
+- **カラー**: ピュア museum white × インクブラック × ディープ・オックスブラッド（アクセントのみ）。小さな文字は `#5E5E5E`（6.5:1）、薄い灰 `#B8B8B8` は線と点だけで文字には使わない
+- **フォント**: Bodoni Moda と本物の斜体（Didone系見出し。細い線が消えないよう opsz を 20 に固定）× Inter（本文 16px、札 12〜13px）
 - **世界観**: 美術館級ホワイトキューブ × 1作品ヒーロー × スクロールズームアウト
-- **UX**: ナビ5項目、カート無し、価格非表示、派手な動きなし。Enquire は独立ページ（モーダルではない）
-- **キャプション**: 縦組（90°回転）、美術館ラベルの Web 翻訳
+- **UX**: ナビ4項目（スマホは「Menu」で白い壁に名前だけを出す）、カート無し、価格非表示、派手な動きなし。Enquire は独立した節（モーダルではない）。ボタンは2つだけで、14px・高さ46px・角丸なし
+- **キャプション**: 縦組（90°回転）、美術館ラベルの Web 翻訳。墨色の 13px、スマホでは作品の上に 2 行
+- **動き**: 掛け線。作家の名前で立ち止まると左から細い線が引かれ、作品がその行に現れて動かずに掛かる
+- **写真**: 作品は、作り手が特定できない写真で見せる（多くは、絵の具・紙・石・金属・糸・光の抽象の近接）。作家の分野と合っているかを 1 枚ずつ目で確かめ、同じ写真を 2 度使わない
 
 ## 技術
 

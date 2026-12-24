@@ -5,190 +5,242 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NORE — Museum-grade contemporary art</title>
   <meta name="description" content="NORE is a fictional blue-chip gallery created for design research. New York · London · Paris · Hong Kong." />
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="canonical" href="https://design.art-gallery-bluechip.riumu.net/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fff' d='M0 0h32v32H0z'/%3E%3Cpath fill='%231a1a1a' d='M7 6h6.2L24 26h-6.2zM8.2 6H10v20H8.2zM22 6h1.8v20H22zM5 6h5v1.3H5zM5.2 24.7H13V26H5.2zM19 6h7.8v1.3H19z'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="NORE — Museum-grade contemporary art" />
+  <meta property="og:description" content="NORE is a fictional blue-chip gallery created for design research. New York · London · Paris · Hong Kong." />
+  <meta property="og:url" content="https://design.art-gallery-bluechip.riumu.net/" />
+  <meta property="og:image" content="https://design.art-gallery-bluechip.riumu.net/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="An abstract painting, dark red over silver grey, hung alone on a white wall under the name NORE" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://images.unsplash.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :where(html,body){
-      line-break:strict;
-      word-break:normal;
-      overflow-wrap:break-word;
-      hanging-punctuation:allow-end;
-    }
-    :where(h1,h2,h3,h4,p,li,dt,dd,figcaption,blockquote,a,span,small,strong,em,button){
-      line-break:strict;
-      word-break:auto-phrase;
-      overflow-wrap:break-word;
-    }
-    :where(h1,h2,h3,h4,[class*=title],[class*=brand],[class*=label],[class*=tag],[class*=kanban],[class*=seal]){text-wrap:balance}
-    :where(p,li,dd,figcaption,blockquote){text-wrap:pretty}
     :root {
       --bg: #FFFFFF;
       --bg-sub: #F7F6F4;
       --bg-deep: #0A0A0A;
       --fg: #1A1A1A;
-      --fg-muted: #6F6F6F;
-      --fg-light: #B8B8B8;
+      --fg-muted: #5E5E5E;       /* small type: 6.5:1 on --bg */
+      --fg-light: #B8B8B8;       /* hairlines and dots only, never type */
       --border: #E8E8E6;
       --accent: #5C1A1B;
+      --on-deep: #EDEAE5;
+      --on-deep-muted: #B8B1A8;
+      --on-deep-accent: #B0585A; /* the same oxblood, for hairlines on --bg-deep */
       --font-display: 'Bodoni Moda', 'Didot', Georgia, serif;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      --space-museum: clamp(6rem, 14vw, 14rem);
-      --space-frame: clamp(2rem, 6vw, 5rem);
-      --space-caption: 1.2rem;
+      --bar: 60px;
+      --gutter: 1.25rem;
+      --section: 5rem;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
       --ease-slow: cubic-bezier(0.16, 1, 0.3, 1);
     }
-    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
-    body { background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-weight: 400; font-size: 16px; line-height: 1.55; overflow-x: hidden; }
-    a { color: inherit; text-decoration: none; transition: color .35s var(--ease); }
+    @media (width >= 760px) {
+      :root { --bar: 68px; --gutter: clamp(2.875rem, 6vw, 5rem); --section: 11rem; }
+    }
+    html { scroll-padding-top: calc(var(--bar) + 8px); text-rendering: optimizeLegibility; }
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+    body {
+      background: var(--bg); color: var(--fg);
+      font-family: var(--font-sans); font-weight: 400; font-size: 16px; line-height: 1.55;
+      line-break: strict; word-break: normal; overflow-wrap: break-word;
+    }
+    h1, h2, h3, .name, .press-title { text-wrap: balance; }
+    p, address { text-wrap: pretty; }
+    .ph { display: inline-block; }  /* a phrase that must not break */
+    a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; transition: color .3s var(--ease), opacity .2s var(--ease); }
     a:hover { color: var(--accent); }
-    :focus-visible { outline: 1.5px solid var(--accent); outline-offset: 3px; }
+    a:active, button:active { opacity: .55; transition-duration: .06s; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     img { display: block; width: 100%; height: 100%; object-fit: cover; }
-    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    picture { display: contents; }
+    /* The two buttons of the page: small size, 14px in a 46px box, no radius */
+    button {
+      min-height: 46px;
+      font: inherit; font-size: 14px; letter-spacing: .1em; text-transform: uppercase;
+      color: inherit; background: none; border: 0; border-radius: 0; cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: color .3s var(--ease), opacity .2s var(--ease);
+    }
+    button:hover { color: var(--accent); }
+    .skip {
+      position: fixed; top: .5rem; left: var(--gutter); z-index: 110;
+      padding: .75rem 1.1rem; background: var(--fg); color: var(--bg);
+      translate: 0 -200%; transition: translate .2s var(--ease);
+    }
+    .skip:hover { color: var(--bg); }
+    .skip:focus { translate: 0 0; }
 
-    /* ---------- Loader ---------- */
+    /* ---------- The rule: a hairline drawn from the left, leaving to the right ---------- */
+    #site-menu a, .artist-row, .enquire-actions a, .footer-col a {
+      --y: calc(50% + .85em);
+      --rest: transparent;
+      background-image: linear-gradient(currentColor, currentColor), linear-gradient(var(--rest), var(--rest));
+      background-repeat: no-repeat;
+      background-size: 0 1px, 100% 1px;
+      background-position: 100% var(--y), 0 var(--y);
+      transition: background-size .35s var(--ease-slow), color .3s var(--ease), opacity .2s var(--ease);
+    }
+    :is(#site-menu a, .artist-row, .enquire-actions a, .footer-col a):is(:hover, :focus-visible, :active) {
+      background-size: 100% 1px, 100% 1px;
+      background-position: 0 var(--y), 0 var(--y);
+    }
+
+    /* ---------- Loader (one second, all told) ---------- */
     .loader {
       position: fixed; inset: 0; z-index: 100;
       background: var(--bg);
       display: grid; place-items: center;
       pointer-events: none;
-      animation: loader-out 1.6s var(--ease-slow) 1.8s forwards;
+      animation: loader-out .35s var(--ease) .65s forwards;
     }
-    .loader-mark {
-      display: flex; flex-direction: column; align-items: center; gap: 1.4rem;
-    }
+    .loader-mark { display: flex; flex-direction: column; align-items: center; gap: 1.4rem; }
     .loader-line {
       width: 1px; height: 64px; background: var(--fg);
       transform-origin: top center;
-      transform: scaleY(0);
-      animation: loader-line 1.2s var(--ease-slow) .2s forwards;
+      animation: loader-line .5s var(--ease-slow) backwards;
     }
     .loader-name {
-      font-family: var(--font-display);
-      font-weight: 500;
-      font-size: 1.4rem;
-      letter-spacing: .42em;
-      padding-left: .42em;
-      opacity: 0;
-      animation: loader-name 1.6s var(--ease) .9s forwards;
+      font-family: var(--font-display); font-weight: 500; font-size: 1.4rem;
+      letter-spacing: .42em; padding-left: .42em;
+      animation: loader-name .4s var(--ease) .15s backwards;
     }
-    @keyframes loader-line { to { transform: scaleY(1); } }
-    @keyframes loader-name { to { opacity: 1; } }
+    @keyframes loader-line { from { transform: scaleY(0); } }
+    @keyframes loader-name { from { opacity: 0; } }
     @keyframes loader-out { to { opacity: 0; visibility: hidden; } }
 
-    /* ---------- Nav ---------- */
-    nav.top {
+    /* ---------- Bar ---------- */
+    .top {
       position: fixed; inset: 0 0 auto; z-index: 50;
       display: flex; justify-content: space-between; align-items: center;
-      min-height: 68px;
-      padding: 1rem clamp(1.25rem, 4vw, 3.2rem);
-      background: rgba(255, 255, 255, 0);
-      transition: background .4s var(--ease), backdrop-filter .4s var(--ease), border-color .4s var(--ease);
-      border-bottom: 1px solid transparent;
+      height: var(--bar);
+      padding-inline: var(--gutter);
+      background: rgba(255, 255, 255, .94);
+      border-bottom: 1px solid var(--border);
+      transition: background-color .35s var(--ease), border-color .35s var(--ease);
     }
-    nav.top.is-scrolled {
-      background: rgba(255, 255, 255, .78);
-      backdrop-filter: saturate(180%) blur(14px);
-      -webkit-backdrop-filter: saturate(180%) blur(14px);
-      border-bottom-color: var(--border);
+    .top.is-scrolled { -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+    .brand { font-family: var(--font-display); font-weight: 500; font-size: 1.1rem; line-height: 1; letter-spacing: .32em; }
+    .brand a { display: inline-flex; align-items: center; min-height: 44px; }
+    @media (width >= 760px) {
+      .top:not(.is-scrolled) { background-color: transparent; border-color: transparent; }
+      .brand { font-size: 1.35rem; letter-spacing: .38em; }
     }
-    .brand {
-      font-family: var(--font-display);
-      font-weight: 500;
-      font-size: 1.35rem;
-      letter-spacing: .38em;
-      padding-left: .38em;
+
+    .menu-btn { display: inline-flex; align-items: center; gap: .7rem; }
+    .menu-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.25; }
+    .menu-btn path { transform-origin: 10px 10px; transition: transform .3s var(--ease); }
+    .site-nav:has(:popover-open) .menu-btn path:first-child { transform: rotate(45deg) translateY(2.5px); }
+    .site-nav:has(:popover-open) .menu-btn path:last-child { transform: rotate(-45deg) translateY(-2.5px); }
+
+    /* One list. In a wide bar it is a row of small type; on a phone it is a white wall with four names on it. */
+    #site-menu { margin: 0; border: 0; list-style: none; color: inherit; }
+    #site-menu a { display: flex; align-items: center; width: fit-content; }
+    @media (width >= 760px) {
+      .menu-btn { display: none; }
+      #site-menu {
+        position: static; display: flex; gap: clamp(1.4rem, 3vw, 2.6rem);
+        width: auto; height: auto; padding: 0; overflow: visible; background: none;
+      }
+      #site-menu a { min-height: 44px; font-family: var(--font-sans); -webkit-font-smoothing: auto; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--fg-muted); }
+      #site-menu a:hover { color: var(--accent); }
     }
-    .nav-links {
-      display: flex; gap: clamp(1.2rem, 3vw, 2.6rem);
-      font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
-      color: var(--fg-muted);
+    @media (width < 760px) {
+      html { scrollbar-gutter: stable; }
+      html:has(#site-menu:popover-open) { overflow: hidden; }
+      #site-menu {
+        position: fixed; inset: var(--bar) 0 0; width: auto; height: auto;
+        padding: min(2.5rem, 4svh) var(--gutter);
+        background: var(--bg);
+        overscroll-behavior: contain;
+        opacity: 0;
+        transition: opacity .3s var(--ease), display .3s allow-discrete, overlay .3s allow-discrete;
+      }
+      #site-menu:popover-open { opacity: 1; }
+      #site-menu li { transition: opacity .35s var(--ease), translate .35s var(--ease); }
+      #site-menu li:nth-child(1) { transition-delay: .06s; }
+      #site-menu li:nth-child(2) { transition-delay: .1s; }
+      #site-menu li:nth-child(3) { transition-delay: .14s; }
+      #site-menu li:nth-child(4) { transition-delay: .18s; }
+      @starting-style {
+        #site-menu:popover-open { opacity: 0; }
+        #site-menu:popover-open li { opacity: 0; translate: 0 10px; }
+      }
+      #site-menu a { min-height: clamp(48px, 17svh, 68px); font-size: 2.1rem; letter-spacing: -.01em; }
     }
 
     /* ---------- Hero ---------- */
-    .hero {
-      position: relative;
-      min-height: 100svh;
-      padding: 0 var(--space-frame) var(--space-frame);
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-    }
-    .hero-frame {
-      width: 100%;
-      max-width: 1280px;
-      aspect-ratio: 4 / 5;
-      max-height: 78svh;
-      position: relative;
-      transform-origin: center 30%;
-    }
-    @supports (animation-timeline: view()) {
-      .hero-frame {
-        animation: hero-zoom linear both;
-        animation-timeline: view();
-        animation-range: entry 0% exit 80%;
-      }
-    }
-    @keyframes hero-zoom {
-      0%   { transform: scale(1); }
-      100% { transform: scale(.6); }
-    }
-    .hero-frame img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      filter: contrast(1.02);
-    }
+    .hero { position: relative; padding: calc(var(--bar) + 1.5rem) var(--gutter) 0; }
+    .hero-frame { aspect-ratio: 3 / 4; }
+    .hero-frame img, .exhibition-img img { filter: contrast(1.02); }
+    /* The wall label */
     .caption-side {
-      position: absolute;
-      left: clamp(.8rem, 2vw, 1.6rem);
-      bottom: var(--space-frame);
-      transform: rotate(-90deg);
-      transform-origin: left bottom;
-      white-space: nowrap;
-      font-size: 11px;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      color: var(--fg-muted);
-      display: flex; gap: .9rem;
-      pointer-events: none;
-    }
-    .caption-side i { font-style: italic; font-family: var(--font-display); text-transform: none; letter-spacing: .02em; color: var(--fg); }
-    .caption-side em { font-style: normal; color: var(--fg-light); }
-    .hero-foot {
-      position: absolute;
-      right: var(--space-frame); bottom: calc(var(--space-frame) - .4rem);
-      font-size: 10px; letter-spacing: .24em; text-transform: uppercase;
-      color: var(--fg-light);
-      display: flex; gap: .6rem; align-items: center;
-    }
-    .hero-foot .dot { width: 4px; height: 4px; background: var(--accent); border-radius: 50%; }
-
-    /* ---------- Section primitives ---------- */
-    section { padding: var(--space-museum) var(--space-frame); }
-    .section-label {
-      font-size: 11px; letter-spacing: .22em; text-transform: uppercase;
-      color: var(--fg-muted);
-      display: inline-flex; align-items: center; gap: .8rem;
-    }
-    .section-label::before {
-      content: ""; display: inline-block; width: 24px; height: 1px; background: var(--fg-muted);
-    }
-    .display {
-      font-family: var(--font-display);
-      font-weight: 400;
-      font-size: clamp(2.6rem, 6vw, 5.2rem);
-      letter-spacing: -.02em;
-      line-height: 1.02;
+      display: flex; flex-wrap: wrap; gap: .6rem 1rem;
+      margin-bottom: 1.25rem;
+      font-size: 13px; line-height: 1.2; letter-spacing: .06em; text-transform: uppercase;
       color: var(--fg);
     }
+    /* every item carries a hairline before it; the clip hides the one at the head of a line */
+    .cap { --in: .7rem; display: flex; flex-wrap: wrap; align-items: center; flex: 0 0 calc(100% + var(--in)); margin-inline-start: calc(var(--in) * -1); overflow-x: clip; }
+    .cap > * { margin-inline-start: -1px; padding-inline: var(--in); border-inline-start: 1px solid var(--fg-light); }
+    .cap + .cap { color: var(--fg-muted); }
+    .caption-side i { font-family: var(--font-display); font-size: 15px; text-transform: none; letter-spacing: .02em; }
+    .hero-foot {
+      display: flex; gap: .7rem; align-items: center;
+      margin-top: 1rem;
+      font-size: 13px; letter-spacing: .06em; text-transform: uppercase;
+      color: var(--fg-muted);
+    }
+    .hero-foot .dot { flex: none; width: 5px; height: 5px; background: var(--accent); border-radius: 50%; }
+    @media (width >= 760px) {
+      .hero { display: grid; place-items: center; min-height: 100svh; padding: var(--bar) var(--gutter) var(--gutter); }
+      .hero-frame {
+        width: 100%; max-width: 1280px; max-height: 78svh; aspect-ratio: 4 / 5;
+        transform: scale(.78); transform-origin: center 30%;
+      }
+      .caption-side {
+        position: absolute; left: clamp(.8rem, 2vw, 1.6rem); bottom: var(--gutter);
+        max-height: calc(100% - var(--bar) - var(--gutter) - 1rem);
+        writing-mode: vertical-rl; rotate: 180deg;
+        margin: 0; letter-spacing: .14em; white-space: nowrap;
+      }
+      .cap { --in: .95rem; flex: none; overflow: visible clip; }
+      .hero-foot { position: absolute; right: var(--gutter); bottom: calc(var(--gutter) - .4rem); margin: 0; letter-spacing: .14em; }
+    }
+    /* The work holds still, then recedes as the visitor walks on. It never moves by itself. */
+    @media (width >= 760px) and (prefers-reduced-motion: no-preference) {
+      @supports (animation-timeline: view()) {
+        .hero-frame { animation: hero-recede linear both; animation-timeline: view(); animation-range: exit 0% exit 80%; }
+      }
+    }
+    @keyframes hero-recede { from { transform: scale(.78); } to { transform: scale(.6); } }
+
+    /* ---------- Section primitives ---------- */
+    section { padding: var(--section) var(--gutter); }
+    .section-label {
+      display: flex; align-items: center; gap: .8rem;
+      margin-bottom: 1.4rem;
+      font-size: 12px; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--fg-muted);
+    }
+    .section-label::before { content: ""; width: 24px; height: 1px; background: currentColor; }
+    /* Left to itself, large Bodoni picks its finest cut and the hairlines vanish on a 1x screen: hold the optical size at 20. */
+    h2, h3, .name, .press-title, .chapter-num, #site-menu {
+      font-family: var(--font-display); font-weight: 400;
+      font-variation-settings: "opsz" 20; -webkit-font-smoothing: antialiased;
+    }
+    .display { font-size: clamp(2.6rem, 6vw, 5.2rem); letter-spacing: -.02em; line-height: 1.02; }
 
     /* ---------- Current Exhibition ---------- */
-    #current { padding-top: clamp(4rem, 8vw, 8rem); }
     .chapter-num {
-      font-family: var(--font-display);
-      font-weight: 400;
       font-size: clamp(4rem, 11vw, 13rem);
       letter-spacing: -.02em;
       line-height: 1;
@@ -197,221 +249,151 @@
     }
     .chapter-rule { width: 64px; height: 1px; background: var(--fg); margin: 1.5rem 0 clamp(2.5rem, 6vw, 5rem); }
     .exhibition-img {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      max-height: 92svh;
-      overflow: hidden;
+      width: calc(100% + var(--gutter) * 2);
+      margin-inline: calc(var(--gutter) * -1);
+      aspect-ratio: 4 / 5;
       background: var(--bg-sub);
-      margin: 0 calc(var(--space-frame) * -1);
-      width: calc(100% + var(--space-frame) * 2);
     }
-    .exhibition-img img { filter: contrast(1.02); }
-    .exhibition-meta {
-      display: grid;
-      grid-template-columns: 1.4fr .8fr .8fr;
-      gap: clamp(1.5rem, 4vw, 3rem);
-      margin-top: clamp(2rem, 5vw, 3.5rem);
-      align-items: end;
+    .exhibition-meta { display: grid; gap: 1.6rem; margin-top: clamp(2rem, 5vw, 3.5rem); }
+    .exhibition-meta h2 { font-size: clamp(2rem, 4.4vw, 3.8rem); letter-spacing: -.015em; line-height: 1.08; }
+    .meta-row b { display: block; font-weight: 400; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--fg-muted); margin-bottom: .4rem; }
+    @media (width >= 760px) {
+      .exhibition-img { aspect-ratio: 16 / 9; max-height: 92svh; }
+      .exhibition-meta { grid-template-columns: 1.4fr .8fr .8fr; gap: clamp(1.5rem, 4vw, 3rem); }
+      .meta-row { padding-top: .7rem; }
     }
-    .exhibition-meta h2 {
-      font-family: var(--font-display);
-      font-weight: 400;
-      font-size: clamp(2rem, 4.4vw, 3.8rem);
-      letter-spacing: -.015em;
-      line-height: 1.05;
-    }
-    .exhibition-meta h2 i { font-style: italic; }
-    .meta-row b { display: block; font-weight: 400; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--fg-muted); margin-bottom: .55rem; }
-    .meta-row p { font-size: 15px; color: var(--fg); }
 
     /* ---------- Artists ---------- */
-    #artists { background: var(--bg); border-top: 1px solid var(--border); }
-    .artists-head { display: flex; justify-content: space-between; align-items: end; margin-bottom: clamp(3rem, 6vw, 5rem); }
-    .artists-head p { max-width: 28rem; color: var(--fg-muted); font-size: 14px; }
-    .artist-list { list-style: none; border-top: 1px solid var(--border); position: relative; }
+    #artists { border-top: 1px solid var(--border); }
+    .artists-head { margin-bottom: 3rem; }
+    .artists-head p { max-width: 28rem; margin-top: 1.25rem; color: var(--fg-muted); }
+    .artist-list { list-style: none; border-top: 1px solid var(--border); }
     .artist-row {
+      --y: 100%; --rest: var(--border);
       position: relative;
-      display: flex; justify-content: space-between; align-items: baseline;
-      padding: clamp(1.4rem, 2.6vw, 2.2rem) 0;
-      border-bottom: 1px solid var(--border);
-      transition: padding-left .5s var(--ease), color .35s var(--ease);
+      display: flex; flex-direction: column; gap: .45rem;
+      padding: 1.1rem 0;
+      /* order and timing: the line first, then the name, then the work */
+      transition: background-size .38s var(--ease-slow) .06s, color .3s var(--ease) .06s, opacity .2s var(--ease);
     }
-    .artist-row .name {
-      font-family: var(--font-display);
-      font-weight: 400;
-      font-size: clamp(1.6rem, 3.4vw, 2.6rem);
-      letter-spacing: -.01em;
-      line-height: 1;
+    .artist-row .name { font-size: clamp(1.7rem, 3.4vw, 2.6rem); letter-spacing: -.01em; line-height: 1; }
+    .artist-row .meta { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--fg-muted); }
+    .artist-row .work { display: none; }
+    @media (width >= 760px) {
+      .artists-head { display: flex; justify-content: space-between; align-items: end; gap: 3rem; margin-bottom: clamp(3rem, 6vw, 5rem); }
+      .artists-head p { margin: 0; }
+      .artist-row { flex-direction: row; justify-content: space-between; align-items: baseline; padding: clamp(1.4rem, 2.6vw, 2.2rem) 0; }
     }
-    .artist-row .name i { font-style: italic; }
-    .artist-row .meta {
-      font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--fg-muted);
+    /* With a pointer: stop at a name and its work is hung on that line, and stays put. */
+    @media (width >= 1000px) and (hover: hover) {
+      .artist-row .work {
+        display: block; position: absolute; z-index: 2; top: 50%; right: max(26%, 250px);
+        width: 220px; height: 280px; translate: 0 -50%;
+        box-shadow: 0 30px 60px -20px rgba(10, 10, 10, .25);
+        opacity: 0; pointer-events: none;
+        transition: opacity .25s var(--ease);
+      }
+      .artist-row:is(:hover, :focus-visible) .work { opacity: 1; transition: opacity .5s var(--ease) .18s; }
     }
-    .artist-row:hover { padding-left: 1.2rem; }
-    .artist-row:hover .name { color: var(--accent); }
-    .artist-thumb {
-      position: fixed;
-      top: 0; left: 0;
-      width: 220px; height: 280px;
-      pointer-events: none;
-      opacity: 0; visibility: hidden;
-      transform: translate(-50%, -50%) scale(.96);
-      transition: opacity .25s var(--ease), transform .35s var(--ease);
-      z-index: 40;
-      background: var(--bg-sub);
-      box-shadow: 0 30px 60px -20px rgba(10,10,10,.25);
-      overflow: hidden;
-    }
-    .artist-thumb.is-visible { opacity: 1; visibility: visible; transform: translate(-50%, -50%) scale(1); }
-    .artist-thumb img { filter: contrast(1.02); }
 
     /* ---------- Press ---------- */
     #press { border-top: 1px solid var(--border); background: var(--bg-sub); }
     .press-head { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
-    .press-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+    .press-list { display: grid; gap: 1px; background: var(--border); border: 1px solid var(--border); }
     .press-item {
+      display: flex; flex-direction: column; justify-content: space-between; gap: .8rem;
+      padding: clamp(1.4rem, 3vw, 2.4rem);
       background: var(--bg);
-      padding: clamp(1.5rem, 3vw, 2.4rem);
-      display: flex; justify-content: space-between; align-items: baseline;
-      gap: 1.5rem;
-      transition: background .35s var(--ease);
+      transition: background-color .3s var(--ease), color .3s var(--ease), opacity .2s var(--ease);
     }
     .press-item:hover { background: var(--bg-sub); }
-    .press-title { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.1rem, 1.8vw, 1.5rem); line-height: 1.15; max-width: 26rem; }
-    .press-title i { font-style: italic; }
-    .press-meta { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--fg-muted); white-space: nowrap; display: flex; gap: 1rem; align-items: center; }
+    .press-title { font-size: clamp(1.25rem, 1.8vw, 1.5rem); line-height: 1.25; }
+    .press-meta { display: flex; gap: 1rem; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--fg-muted); }
     .press-meta .pdf { color: var(--accent); }
+    @media (width >= 760px) { .press-list { grid-template-columns: repeat(2, 1fr); } }
+    @media (width >= 1000px) { .press-item { flex-direction: row; align-items: baseline; gap: 1.5rem; } }
 
     /* ---------- Locations ---------- */
     #locations { border-top: 1px solid var(--border); }
-    .locations-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: clamp(1.5rem, 3vw, 3rem);
-      margin-top: clamp(3rem, 6vw, 5rem);
-    }
-    .location h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.5rem, 2.2vw, 2rem); letter-spacing: -.01em; margin-bottom: .8rem; }
-    .location address { font-style: normal; color: var(--fg-muted); font-size: 14px; line-height: 1.6; margin-bottom: 1rem; }
-    .location .open { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--fg); display: inline-flex; align-items: center; gap: .55rem; }
-    .location .open::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+    .locations-grid { margin-top: 2.5rem; border-bottom: 1px solid var(--border); }
+    .location { display: grid; grid-template-columns: 7.5rem 1fr; gap: .5rem 1rem; padding: 1.35rem 0; border-top: 1px solid var(--border); }
+    .location h3 { grid-row: span 2; font-size: 1.45rem; line-height: 1.15; letter-spacing: -.01em; }
+    .location address { font-style: normal; font-size: 15px; color: var(--fg-muted); }
+    .location .open { display: flex; align-items: center; gap: .6rem; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+    .location .open::before { content: ""; flex: none; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
     .location.closed .open { color: var(--fg-muted); }
     .location.closed .open::before { background: var(--fg-light); }
+    @media (width >= 760px) {
+      .locations-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3rem clamp(1.5rem, 3vw, 3rem); margin-top: clamp(3rem, 6vw, 5rem); border: 0; }
+      .location { display: block; padding: 0; border: 0; }
+      .location h3 { font-size: clamp(1.7rem, 2.2vw, 2rem); }
+      .location address { margin: .8rem 0 1rem; }
+    }
+    @media (width >= 1000px) { .locations-grid { grid-template-columns: repeat(4, 1fr); } }
 
     /* ---------- Enquire ---------- */
-    #enquire { background: var(--bg-deep); color: #EDEAE5; border-top: 1px solid var(--bg-deep); }
-    #enquire .section-label { color: #8a847c; }
-    #enquire .section-label::before { background: #8a847c; }
-    .enquire-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(2rem, 6vw, 6rem); align-items: end; margin-top: clamp(2rem, 4vw, 3rem); }
-    .enquire-grid h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.4rem, 5.4vw, 4.6rem); letter-spacing: -.015em; line-height: 1.05; }
-    .enquire-grid h2 i { font-style: italic; }
-    .enquire-grid p { color: #b8b1a8; max-width: 32rem; font-size: 15px; }
-    .enquire-actions { display: flex; flex-wrap: wrap; gap: 2rem; margin-top: clamp(2.5rem, 5vw, 4rem); padding-top: clamp(2rem, 4vw, 3rem); border-top: 1px solid rgba(232, 232, 230, .12); }
-    .enquire-actions a {
-      font-size: 11px; letter-spacing: .22em; text-transform: uppercase;
-      color: #EDEAE5;
-      padding-bottom: .35rem;
-      border-bottom: 1px solid rgba(237, 234, 229, .35);
-      transition: color .35s var(--ease), border-color .35s var(--ease);
+    #enquire { background: var(--bg-deep); color: var(--on-deep); }
+    #enquire :focus-visible { outline-color: var(--on-deep); }
+    #enquire .section-label, .enquire-grid p { color: var(--on-deep-muted); }
+    .enquire-grid { display: grid; gap: 1.75rem; }
+    .enquire-grid h2 { font-size: clamp(2.4rem, 5.4vw, 4.6rem); letter-spacing: -.015em; line-height: 1.08; }
+    .enquire-grid p { max-width: 32rem; }
+    /* Contact links: standard size, 16px. On a phone, a list of equal rows. */
+    .enquire-actions { display: grid; margin-top: 2.75rem; border-top: 1px solid rgba(237, 234, 229, .22); }
+    .enquire-actions a { --y: 100%; --rest: rgba(237, 234, 229, .22); display: flex; align-items: center; min-height: 58px; color: var(--on-deep); }
+    .enquire-actions a:hover { color: #FFFFFF; }
+    .enquire-actions .primary { --rest: var(--on-deep-accent); }
+    @media (width >= 760px) {
+      .enquire-grid { grid-template-columns: 1.1fr .9fr; gap: clamp(2rem, 6vw, 6rem); align-items: end; }
+      .enquire-actions { display: flex; flex-wrap: wrap; gap: .5rem 2.5rem; margin-top: 4rem; padding-top: 2.25rem; }
+      .enquire-actions a { --y: calc(50% + .95em); --rest: rgba(237, 234, 229, .4); min-height: 46px; }
     }
-    .enquire-actions a:hover { color: #fff; border-bottom-color: var(--accent); }
-    .enquire-actions a.primary { color: #fff; border-bottom-color: var(--accent); }
 
     /* ---------- Footer ---------- */
-    footer { background: var(--bg); border-top: 1px solid var(--border); padding: clamp(3rem, 6vw, 5rem) var(--space-frame) 2rem; }
-    .footer-top { display: grid; grid-template-columns: 1.2fr .9fr .9fr; gap: clamp(2rem, 5vw, 4rem); margin-bottom: clamp(3rem, 5vw, 4.5rem); }
-    .news h4 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.4rem, 2.4vw, 2rem); margin-bottom: .8rem; letter-spacing: -.01em; }
-    .news p { color: var(--fg-muted); font-size: 14px; max-width: 24rem; margin-bottom: 1.5rem; }
-    .news-form { display: flex; gap: 0; max-width: 380px; border-bottom: 1px solid var(--fg); }
-    .news-form input { flex: 1; padding: .6rem 0; border: 0; background: transparent; font: inherit; font-size: 14px; color: var(--fg); }
-    .news-form input::placeholder { color: var(--fg-light); }
-    .news-form button { padding: .6rem 0 .6rem 1rem; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--fg); transition: color .35s var(--ease); }
-    .news-form button:hover { color: var(--accent); }
-    .footer-col h5 { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--fg-muted); margin-bottom: 1.2rem; font-weight: 500; }
-    .footer-col ul { list-style: none; display: grid; gap: .55rem; font-size: 14px; }
+    footer { padding: clamp(3.5rem, 6vw, 5rem) var(--gutter) 2rem; border-top: 1px solid var(--border); }
+    .footer-top { display: grid; grid-template-columns: 1fr 1fr; gap: 2.75rem 1.25rem; margin-bottom: 3rem; }
+    .news { grid-column: 1 / -1; }
+    .news h2 { font-size: clamp(1.6rem, 2.4vw, 2rem); line-height: 1.2; margin-bottom: .8rem; letter-spacing: -.01em; }
+    .news p { max-width: 26rem; margin-bottom: 1.25rem; font-size: 15px; color: var(--fg-muted); }
+    .news-form { display: flex; max-width: 400px; border-bottom: 1px solid var(--fg); }
+    .news-form input { flex: 1; min-width: 0; min-height: 46px; border: 0; border-radius: 0; background: transparent; font: inherit; color: var(--fg); }
+    .news-form input::placeholder { color: var(--fg-muted); opacity: 1; }
+    .news-form button { padding-left: 1rem; white-space: nowrap; }
+    .news-form .arrow { display: inline-block; transition: translate .3s var(--ease), opacity .3s var(--ease); }
+    .news-form button:hover .arrow { translate: 4px 0; }
+    .news-form [data-sent] .arrow { translate: 12px 0; opacity: 0; }
+    .footer-col h3 { font-family: var(--font-sans); font-weight: 500; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--fg-muted); margin-bottom: .6rem; }
+    .footer-col ul { list-style: none; font-size: 15px; }
+    .footer-col a { display: flex; align-items: center; width: fit-content; min-height: 44px; }
     .footer-bottom {
-      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+      display: flex; flex-direction: column; gap: .9rem;
       padding-top: 1.6rem; border-top: 1px solid var(--border);
-      font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--fg-muted);
+      font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--fg-muted);
     }
-    .footer-bottom .disclaimer { color: var(--fg-light); max-width: 32rem; text-transform: none; letter-spacing: .04em; font-size: 11px; }
-
-    /* ---------- Custom cursor (pointer devices only) ---------- */
-    @media (hover: hover) and (pointer: fine) {
-      html, body { cursor: none; }
-      a, button, input, .artist-row { cursor: none; }
-      .cursor-dot {
-        position: fixed; top: 0; left: 0; width: 4px; height: 4px;
-        background: var(--fg);
-        border-radius: 50%;
-        pointer-events: none;
-        z-index: 200;
-        transform: translate(-50%, -50%);
-        transition: background .25s var(--ease), transform .2s var(--ease);
-        mix-blend-mode: difference;
-        filter: invert(1);
-      }
-      .cursor-dot.is-hot { transform: translate(-50%, -50%) scale(2.4); background: var(--accent); }
+    .footer-bottom .disclaimer { text-transform: none; letter-spacing: .02em; font-size: 13px; }
+    @media (width >= 760px) {
+      .footer-top { grid-template-columns: 1.2fr .9fr .9fr; gap: clamp(2rem, 5vw, 4rem); margin-bottom: clamp(3rem, 5vw, 4.5rem); }
+      .news { grid-column: auto; }
     }
+    @media (width >= 1000px) { .footer-bottom { flex-direction: row; justify-content: space-between; align-items: center; } }
 
-    /* ---------- Reveal ---------- */
-    .reveal { opacity: 0; transform: translateY(36px); transition: opacity 1.2s var(--ease), transform 1.2s var(--ease); }
-    .reveal.in { opacity: 1; transform: translateY(0); }
+    /* ---------- Reveal: only what is still below the screen waits, and only once the script has marked it ---------- */
+    .reveal { transition: opacity .7s var(--ease), translate .7s var(--ease); }
+    .reveal.wait { opacity: 0; translate: 0 16px; transition: none; }
+    .exhibition-img.wait { translate: none; }
+    @media print { .reveal.wait { opacity: 1; } }
 
     /* ---------- Reduced motion ---------- */
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-      .hero-frame { transform: scale(.78); animation: none; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
       .loader { display: none; }
-      .reveal { opacity: 1; transform: none; }
-    }
-
-    /* ---------- Mobile ---------- */
-    @media (max-width: 768px) {
-      nav.top { min-height: 60px; padding: .8rem 1.25rem; background: rgba(255,255,255,.92); border-bottom: 1px solid var(--border); backdrop-filter: blur(10px); }
-      .brand { font-size: 1.1rem; letter-spacing: .32em; }
-      .nav-links { gap: 1rem; font-size: 10px; letter-spacing: .14em; }
-      .nav-links a:nth-child(n+3) { display: none; }
-
-      .hero { padding: 84px 1.25rem 2rem; min-height: auto; }
-      .hero-frame { aspect-ratio: 3 / 4; max-height: none; transform: none !important; animation: none !important; }
-      .caption-side {
-        position: static;
-        transform: none;
-        white-space: normal;
-        flex-wrap: wrap;
-        gap: .4rem .9rem;
-        margin-bottom: 1.2rem;
-        font-size: 10px;
-      }
-      .hero-foot { position: static; margin-top: 1rem; }
-
-      section { padding: clamp(4rem, 12vw, 6rem) 1.25rem; }
-
-      .exhibition-img { margin: 0 -1.25rem; width: calc(100% + 2.5rem); aspect-ratio: 4 / 5; }
-      .exhibition-meta { grid-template-columns: 1fr; gap: 1.4rem; }
-
-      .artists-head { display: block; }
-      .artists-head p { margin-top: 1rem; }
-      .artist-row { padding: 1rem 0; }
-      .artist-row .meta { display: none; }
-      .artist-thumb { display: none; }
-
-      .press-list { grid-template-columns: 1fr; }
-
-      .locations-grid { grid-template-columns: 1fr 1fr; gap: 1.5rem 1.2rem; }
-      .location h3 { font-size: 1.3rem; }
-
-      .enquire-grid { grid-template-columns: 1fr; gap: 1.5rem; }
-      .enquire-actions { gap: 1.2rem; }
-
-      .footer-top { grid-template-columns: 1fr; gap: 2rem; }
-      .footer-bottom { flex-direction: column; align-items: flex-start; gap: .9rem; }
-
-      .cursor-dot { display: none; }
+      .reveal.wait { opacity: 1; translate: none; }
     }
   </style>
 </head>
-<body>
+<body id="top">
+
+  <a class="skip" href="#main">Skip to content</a>
 
   <!-- Loader -->
   <div class="loader" aria-hidden="true">
@@ -421,35 +403,44 @@
     </div>
   </div>
 
-  <!-- Nav -->
-  <nav class="top" aria-label="Primary">
-    <a class="brand" href="#top">NORE</a>
-    <div class="nav-links">
-      <a href="#current">Exhibitions</a>
-      <a href="#artists">Artists</a>
-      <a href="#locations">Locations</a>
-      <a href="#enquire">Enquire</a>
-    </div>
-  </nav>
+  <!-- Bar -->
+  <header class="top">
+    <h1 class="brand"><a href="#top">NORE</a></h1>
+    <nav class="site-nav" aria-label="Primary">
+      <button class="menu-btn" type="button" popovertarget="site-menu" aria-controls="site-menu">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7.5h16"/><path d="M2 12.5h16"/></svg><span>Menu</span>
+      </button>
+      <ul id="site-menu" popover="auto">
+        <li><a href="#current">Exhibitions</a></li>
+        <li><a href="#artists">Artists</a></li>
+        <li><a href="#locations">Locations</a></li>
+        <li><a href="#enquire">Enquire</a></li>
+      </ul>
+    </nav>
+  </header>
 
-  <main id="top">
+  <main id="main">
 
     <!-- Hero -->
     <section class="hero" aria-label="Featured work">
-      <div class="caption-side" aria-label="Anna Marlowe, Untitled (Veil VII), 2025, oil on linen, 210 by 168 centimetres">
-        <span>Anna Marlowe</span>
-        <em>|</em>
-        <i>Untitled (Veil VII)</i>
-        <em>|</em>
-        <span>2025</span>
-        <em>|</em>
-        <span>Oil on linen</span>
-        <em>|</em>
-        <span>210 × 168 cm</span>
-      </div>
+      <p class="caption-side">
+        <span class="cap"><span>Anna Marlowe</span><i>Untitled (Veil VII)</i></span>
+        <span class="cap"><span>2025</span><span>Oil on linen</span><span>140 × 210 cm</span></span>
+      </p>
       <figure class="hero-frame">
-        <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=1800&q=80"
-             alt="Anna Marlowe, Untitled (Veil VII), 2025, oil on linen, 210 × 168 cm">
+        <picture>
+          <source media="(width < 760px)" sizes="calc(100vw - 2.5rem)"
+                  srcset="https://images.unsplash.com/photo-1549932967-c60dce5958ce?auto=format&fit=crop&crop=focalpoint&fp-x=.37&fp-y=.37&fp-z=1.35&w=480&h=640&q=80 480w,
+                          https://images.unsplash.com/photo-1549932967-c60dce5958ce?auto=format&fit=crop&crop=focalpoint&fp-x=.37&fp-y=.37&fp-z=1.35&w=800&h=1067&q=80 800w,
+                          https://images.unsplash.com/photo-1549932967-c60dce5958ce?auto=format&fit=crop&crop=focalpoint&fp-x=.37&fp-y=.37&fp-z=1.35&w=1200&h=1600&q=75 1200w">
+          <img src="https://images.unsplash.com/photo-1549932967-c60dce5958ce?auto=format&fit=crop&crop=focalpoint&fp-x=.37&fp-y=.37&fp-z=1.35&w=1200&h=800&q=80"
+               srcset="https://images.unsplash.com/photo-1549932967-c60dce5958ce?auto=format&fit=crop&crop=focalpoint&fp-x=.37&fp-y=.37&fp-z=1.35&w=800&h=533&q=80 800w,
+                       https://images.unsplash.com/photo-1549932967-c60dce5958ce?auto=format&fit=crop&crop=focalpoint&fp-x=.37&fp-y=.37&fp-z=1.35&w=1200&h=800&q=80 1200w,
+                       https://images.unsplash.com/photo-1549932967-c60dce5958ce?auto=format&fit=crop&crop=focalpoint&fp-x=.37&fp-y=.37&fp-z=1.35&w=1800&h=1200&q=80 1800w"
+               sizes="(max-aspect-ratio: 1/1) 125vw, 70vw"
+               fetchpriority="high"
+               alt="Abstract painting: a veil of dark red drawn down over mottled silver grey, its lower edge worn thin">
+        </picture>
       </figure>
       <div class="hero-foot"><span class="dot"></span><span>On view · Gallery III, New York</span></div>
     </section>
@@ -462,14 +453,25 @@
         <div class="chapter-rule"></div>
       </div>
       <div class="exhibition-img reveal">
-        <img src="https://images.unsplash.com/photo-1577720580479-7d839d829c73?auto=format&fit=crop&w=2200&q=80"
-             alt="Installation view of A Long Quiet by Anna Marlowe, NORE New York, 2026">
+        <picture>
+          <source media="(width < 760px)" sizes="100vw"
+                  srcset="https://images.unsplash.com/photo-1574110537361-ff1948fc4a57?auto=format&fit=crop&w=480&h=600&q=80 480w,
+                          https://images.unsplash.com/photo-1574110537361-ff1948fc4a57?auto=format&fit=crop&w=800&h=1000&q=80 800w,
+                          https://images.unsplash.com/photo-1574110537361-ff1948fc4a57?auto=format&fit=crop&w=1200&h=1500&q=75 1200w">
+          <img src="https://images.unsplash.com/photo-1574110537361-ff1948fc4a57?auto=format&fit=crop&w=1600&q=80"
+               srcset="https://images.unsplash.com/photo-1574110537361-ff1948fc4a57?auto=format&fit=crop&w=1200&q=80 1200w,
+                       https://images.unsplash.com/photo-1574110537361-ff1948fc4a57?auto=format&fit=crop&w=1600&q=80 1600w,
+                       https://images.unsplash.com/photo-1574110537361-ff1948fc4a57?auto=format&fit=crop&w=2200&q=80 2200w"
+               sizes="100vw"
+               loading="lazy" decoding="async"
+               alt="Anna Marlowe, painting from A Long Quiet: thin horizontal washes of umber, grey and dull gold">
+        </picture>
       </div>
       <div class="exhibition-meta reveal">
-        <h2>A Long Quiet <i>—</i><br>Anna Marlowe</h2>
+        <h2><span class="ph">A Long Quiet <i>—</i></span><br><span class="ph">Anna Marlowe</span></h2>
         <div class="meta-row">
           <b>Dates</b>
-          <p>May 12 — July 8, 2026</p>
+          <p><span class="ph">May 12 —</span> <span class="ph">July 8, 2026</span></p>
         </div>
         <div class="meta-row">
           <b>Curated by</b>
@@ -483,72 +485,80 @@
       <div class="artists-head reveal">
         <div>
           <span class="section-label">Artists</span>
-          <h2 class="display" style="margin-top:1.4rem;">Represented</h2>
+          <h2 class="display">Represented</h2>
         </div>
-        <p>NORE represents twenty-six artists and the estates of seven, working across painting, sculpture, photography and time-based media.</p>
+        <p>Nine of the twenty-six artists and seven estates NORE represents, working across painting, sculpture, photography and time-based media.</p>
       </div>
       <ul class="artist-list">
-        <li><a class="artist-row" data-thumb="https://images.unsplash.com/photo-1578926375605-eaf7559b1458?auto=format&fit=crop&w=600&q=80" href="#enquire">
+        <li><a class="artist-row" href="#enquire">
           <span class="name">Anna <i>Marlowe</i></span>
-          <span class="meta">b. 1971 — Painting</span>
+          <span class="meta">b. 1978 — Painting</span>
+          <img class="work" src="https://images.unsplash.com/photo-1636648083947-517b157050ab?auto=format&fit=crop&w=440&h=560&q=75" alt="" loading="lazy" decoding="async">
         </a></li>
-        <li><a class="artist-row" data-thumb="https://images.unsplash.com/photo-1554907984-15263bfd63bd?auto=format&fit=crop&w=600&q=80" href="#enquire">
-          <span class="name">Hideo <i>Saito</i></span>
+        <li><a class="artist-row" href="#enquire">
+          <span class="name">Hideo <i>Kuramitsu</i></span>
           <span class="meta">b. 1958 — Sculpture</span>
+          <img class="work" src="https://images.unsplash.com/photo-1786840229015-6212d297465d?auto=format&fit=crop&w=440&h=560&q=75" alt="" loading="lazy" decoding="async">
         </a></li>
-        <li><a class="artist-row" data-thumb="https://images.unsplash.com/photo-1547891654-e66ed7ebb968?auto=format&fit=crop&w=600&q=80" href="#enquire">
+        <li><a class="artist-row" href="#enquire">
           <span class="name">K. <i>Vass</i></span>
           <span class="meta">b. 1965 — Painting / Print</span>
+          <img class="work" src="https://images.unsplash.com/photo-1667069460981-55391cfd36b1?auto=format&fit=crop&w=440&h=560&q=75" alt="" loading="lazy" decoding="async">
         </a></li>
-        <li><a class="artist-row" data-thumb="https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?auto=format&fit=crop&w=600&q=80" href="#enquire">
+        <li><a class="artist-row" href="#enquire">
           <span class="name">Lior <i>Rahm</i></span>
           <span class="meta">b. 1980 — Photography</span>
+          <img class="work" src="https://images.unsplash.com/photo-1622897646131-2d18ff6bd64a?auto=format&fit=crop&w=440&h=560&q=75" alt="" loading="lazy" decoding="async">
         </a></li>
-        <li><a class="artist-row" data-thumb="https://images.unsplash.com/photo-1499781350541-7783f6c6a0c8?auto=format&fit=crop&w=600&q=80" href="#enquire">
+        <li><a class="artist-row" href="#enquire">
           <span class="name">Margit <i>Holm</i></span>
           <span class="meta">1932–2014 — Estate</span>
+          <img class="work" src="https://images.unsplash.com/photo-1773791223091-5285e45059b4?auto=format&fit=crop&w=440&h=560&q=75" alt="" loading="lazy" decoding="async">
         </a></li>
-        <li><a class="artist-row" data-thumb="https://images.unsplash.com/photo-1531913764164-f85c52e6e654?auto=format&fit=crop&w=600&q=80" href="#enquire">
+        <li><a class="artist-row" href="#enquire">
           <span class="name">Pierre <i>Olivetti</i></span>
           <span class="meta">b. 1969 — Installation</span>
+          <img class="work" src="https://images.unsplash.com/photo-1773054405490-423865105e9b?auto=format&fit=crop&w=440&h=560&q=75" alt="" loading="lazy" decoding="async">
         </a></li>
-        <li><a class="artist-row" data-thumb="https://images.unsplash.com/photo-1536924430914-91f9e2041b83?auto=format&fit=crop&w=600&q=80" href="#enquire">
+        <li><a class="artist-row" href="#enquire">
           <span class="name">Renata <i>Cole</i></span>
           <span class="meta">b. 1976 — Painting</span>
+          <img class="work" src="https://images.unsplash.com/photo-1649479435119-1d987ed1ae36?auto=format&fit=crop&w=440&h=560&q=75" alt="" loading="lazy" decoding="async">
         </a></li>
-        <li><a class="artist-row" data-thumb="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=600&q=80" href="#enquire">
+        <li><a class="artist-row" href="#enquire">
           <span class="name">Toma <i>Iguchi</i></span>
           <span class="meta">b. 1984 — Time-based media</span>
+          <img class="work" src="https://images.unsplash.com/photo-1493515322954-4fa727e97985?auto=format&fit=crop&w=440&h=560&q=75" alt="" loading="lazy" decoding="async">
         </a></li>
-        <li><a class="artist-row" data-thumb="https://images.unsplash.com/photo-1552084117-c2222538cfb1?auto=format&fit=crop&w=600&q=80" href="#enquire">
+        <li><a class="artist-row" href="#enquire">
           <span class="name">Vera <i>Lindgren</i></span>
           <span class="meta">b. 1973 — Sculpture</span>
+          <img class="work" src="https://images.unsplash.com/photo-1708168246885-8534ce84f8ea?auto=format&fit=crop&w=440&h=560&q=75" alt="" loading="lazy" decoding="async">
         </a></li>
       </ul>
-      <div class="artist-thumb" aria-hidden="true"><img alt="" src="" id="artistThumbImg"></div>
     </section>
 
     <!-- Press / Catalogue -->
     <section id="press">
       <div class="press-head reveal">
-        <span class="section-label">Press & Catalogues</span>
-        <h2 class="display" style="margin-top:1.4rem;">Library</h2>
+        <span class="section-label">Press &amp; Catalogues</span>
+        <h2 class="display">Library</h2>
       </div>
       <div class="press-list reveal">
         <a class="press-item" href="#enquire">
-          <span class="press-title">A Long Quiet — <i>Anna Marlowe</i></span>
+          <span class="press-title"><span class="ph">A Long Quiet —</span> <i class="ph">Anna Marlowe</i></span>
           <span class="press-meta"><span class="pdf">PDF</span><span>2026</span></span>
         </a>
         <a class="press-item" href="#enquire">
-          <span class="press-title">Hideo Saito: <i>Slow Bronzes</i> (Monograph)</span>
+          <span class="press-title"><span class="ph">Hideo Kuramitsu:</span> <i class="ph">Slow Bronzes</i> <span class="ph">(Monograph)</span></span>
           <span class="press-meta"><span class="pdf">PDF</span><span>2025</span></span>
         </a>
         <a class="press-item" href="#enquire">
-          <span class="press-title">K. Vass — <i>Field Studies, 1992–2024</i></span>
+          <span class="press-title"><span class="ph">K. Vass —</span> <i class="ph">Field Studies, 1992–2024</i></span>
           <span class="press-meta"><span class="pdf">PDF</span><span>2024</span></span>
         </a>
         <a class="press-item" href="#enquire">
-          <span class="press-title">NORE Annual <i>2025</i> — Press dossier</span>
+          <span class="press-title"><span class="ph">NORE Annual <i>2025</i> —</span> <span class="ph">Press dossier</span></span>
           <span class="press-meta"><span class="pdf">PDF</span><span>2025</span></span>
         </a>
       </div>
@@ -558,27 +568,27 @@
     <section id="locations">
       <div class="reveal">
         <span class="section-label">Locations</span>
-        <h2 class="display" style="margin-top:1.4rem;">Four Galleries</h2>
+        <h2 class="display">Four Galleries</h2>
       </div>
       <div class="locations-grid reveal">
         <div class="location">
           <h3>New York</h3>
-          <address>538 West 24th Street<br>Chelsea, NY 10011</address>
+          <address>738 West 24th Street<br>Chelsea, NY 10011</address>
           <span class="open">Open today · 10–18</span>
         </div>
         <div class="location">
           <h3>London</h3>
-          <address>11 Savile Row<br>Mayfair, W1S 3PG</address>
+          <address>61 Savile Row<br>Mayfair, W1S</address>
           <span class="open">Open today · 10–18</span>
         </div>
         <div class="location closed">
           <h3>Paris</h3>
-          <address>4 rue de Ponthieu<br>75008 Paris</address>
+          <address>104 rue de Ponthieu<br>75008 Paris</address>
           <span class="open">Closed today</span>
         </div>
         <div class="location">
           <h3>Hong Kong</h3>
-          <address>15/F H Queen's, 80 Queen's Rd Central</address>
+          <address>15th floor<br>880 Queen's Rd Central</address>
           <span class="open">Open today · 11–19</span>
         </div>
       </div>
@@ -588,11 +598,11 @@
     <section id="enquire">
       <span class="section-label">Enquire</span>
       <div class="enquire-grid">
-        <h2>Works <i>not</i> publicly available<br>are shown by appointment.</h2>
-        <p>For private viewings, condition reports, provenance documentation, and works held for collectors of the gallery — please contact our client advisory directly.</p>
+        <h2><span class="ph">Works <i>not</i></span> <span class="ph">publicly available</span><br><span class="ph">are shown by</span> <span class="ph">appointment.</span></h2>
+        <p>For private viewings, condition reports, provenance documentation, and works held for collectors of the gallery&nbsp;— please contact our client advisory directly.</p>
       </div>
       <div class="enquire-actions">
-        <a class="primary" href="mailto:advisory@nore.gallery">advisory@nore.gallery</a>
+        <a class="primary" href="mailto:advisory@nore.example">advisory@nore.example</a>
         <a href="tel:+12125550199">+1 212 555 0199</a>
         <a href="#locations">Visit a gallery</a>
         <a href="#press">Request catalogue</a>
@@ -605,24 +615,24 @@
   <footer>
     <div class="footer-top">
       <div class="news">
-        <h4>Quiet correspondence.</h4>
+        <h2>Quiet correspondence.</h2>
         <p>Exhibition openings, new acquisitions, and gallery notes. Six dispatches per year, no announcements in between.</p>
         <form class="news-form" id="newsForm" novalidate>
-          <input type="email" placeholder="your@email" aria-label="Email address" required>
-          <button type="submit">Subscribe →</button>
+          <input type="email" autocomplete="email" placeholder="your@email" aria-label="Email address" required>
+          <button type="submit" aria-live="polite"><span>Subscribe</span> <span class="arrow" aria-hidden="true">→</span></button>
         </form>
       </div>
       <div class="footer-col">
-        <h5>Gallery</h5>
+        <h3>Gallery</h3>
         <ul>
           <li><a href="#current">Exhibitions</a></li>
           <li><a href="#artists">Artists</a></li>
-          <li><a href="#press">Press & Catalogues</a></li>
+          <li><a href="#press">Press &amp; Catalogues</a></li>
           <li><a href="#locations">Locations</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h5>Advisory</h5>
+        <h3>Advisory</h3>
         <ul>
           <li><a href="#enquire">Private viewings</a></li>
           <li><a href="#enquire">Provenance</a></li>
@@ -638,98 +648,45 @@
     </div>
   </footer>
 
-  <!-- Cursor (pointer devices) -->
-  <div class="cursor-dot" id="cursor" aria-hidden="true"></div>
-
   <script>
-    // Nav background fade on scroll
-    const navEl = document.querySelector('nav.top');
-    const onScroll = () => {
-      if (window.scrollY > 24) navEl.classList.add('is-scrolled');
-      else navEl.classList.remove('is-scrolled');
-    };
+    // Bar: white ground once the page has moved
+    const bar = document.querySelector('.top');
+    const onScroll = () => bar.classList.toggle('is-scrolled', window.scrollY > 24);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
 
-    // Reveal on intersect
+    // Phone menu: close when a name is chosen, or when the wide bar takes over
+    const menu = document.getElementById('site-menu');
+    const closeMenu = () => { if (menu.matches(':popover-open')) menu.hidePopover(); };
+    menu.addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); });
+    window.matchMedia('(width >= 760px)').addEventListener('change', closeMenu);
+
+    // Reveal: the tall top margin counts everything already passed as seen,
+    // so a fast flick or a jump down the page never leaves text hidden
     const io = new IntersectionObserver(entries => entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    }), { threshold: 0.12, rootMargin: '0px 0px -40px' });
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-    // Hero scroll-driven zoom fallback (when animation-timeline unsupported)
-    const supportsTimeline = CSS && CSS.supports && CSS.supports('animation-timeline: view()');
-    const heroFrame = document.querySelector('.hero-frame');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!supportsTimeline && heroFrame && !reducedMotion && window.matchMedia('(min-width: 769px)').matches) {
-      const onHeroScroll = () => {
-        const rect = heroFrame.getBoundingClientRect();
-        const vh = window.innerHeight;
-        // progress: 0 when fully in view at top, 1 when hero center has scrolled out
-        const progress = Math.min(1, Math.max(0, -rect.top / vh));
-        const scale = 1 - (progress * 0.4); // 1 → 0.6
-        heroFrame.style.transform = 'scale(' + scale.toFixed(3) + ')';
-      };
-      onHeroScroll();
-      window.addEventListener('scroll', onHeroScroll, { passive: true });
-    }
-
-    // Artist hover thumbnail
-    const thumb = document.querySelector('.artist-thumb');
-    const thumbImg = document.getElementById('artistThumbImg');
-    let thumbRAF;
-    document.querySelectorAll('.artist-row').forEach(row => {
-      row.addEventListener('mouseenter', () => {
-        const src = row.getAttribute('data-thumb');
-        if (src && thumbImg.getAttribute('src') !== src) thumbImg.setAttribute('src', src);
-        thumb.classList.add('is-visible');
-      });
-      row.addEventListener('mouseleave', () => {
-        thumb.classList.remove('is-visible');
-      });
+      if (e.isIntersecting) { e.target.classList.remove('wait'); io.unobserve(e.target); }
+    }), { rootMargin: '99999px 0px -6% 0px' });
+    document.querySelectorAll('.reveal').forEach(el => {
+      if (el.getBoundingClientRect().top < window.innerHeight) return;
+      el.classList.add('wait');
+      io.observe(el);
     });
-    document.addEventListener('mousemove', e => {
-      if (!thumb.classList.contains('is-visible')) return;
-      cancelAnimationFrame(thumbRAF);
-      thumbRAF = requestAnimationFrame(() => {
-        thumb.style.left = e.clientX + 'px';
-        thumb.style.top  = (e.clientY - 20) + 'px';
-      });
-    });
-
-    // Custom 4×4 dot cursor (pointer devices only)
-    const cursor = document.getElementById('cursor');
-    const hoverable = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    if (hoverable && cursor) {
-      let cx = 0, cy = 0, raf;
-      document.addEventListener('mousemove', e => {
-        cx = e.clientX; cy = e.clientY;
-        cancelAnimationFrame(raf);
-        raf = requestAnimationFrame(() => {
-          cursor.style.transform = 'translate(' + cx + 'px,' + cy + 'px) translate(-50%, -50%)';
-        });
-      });
-      document.querySelectorAll('a, button, .artist-row').forEach(el => {
-        el.addEventListener('mouseenter', () => cursor.classList.add('is-hot'));
-        el.addEventListener('mouseleave', () => cursor.classList.remove('is-hot'));
-      });
-    } else if (cursor) {
-      cursor.style.display = 'none';
-    }
 
     // Newsletter (no real submit)
     const newsForm = document.getElementById('newsForm');
-    if (newsForm) {
-      newsForm.addEventListener('submit', e => {
-        e.preventDefault();
-        const btn = newsForm.querySelector('button');
-        const input = newsForm.querySelector('input');
-        if (!input.value || !input.checkValidity()) { input.focus(); return; }
-        btn.textContent = 'Received';
-        input.value = '';
-        setTimeout(() => { btn.textContent = 'Subscribe →'; }, 2400);
-      });
-    }
+    newsForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const input = newsForm.querySelector('input');
+      const btn = newsForm.querySelector('button');
+      if (!input.value || !input.checkValidity()) { input.focus(); return; }
+      input.value = '';
+      btn.firstElementChild.textContent = 'Received';
+      btn.toggleAttribute('data-sent', true);
+      setTimeout(() => {
+        btn.firstElementChild.textContent = 'Subscribe';
+        btn.removeAttribute('data-sent');
+      }, 2400);
+    });
   </script>
 </body>
 </html>
