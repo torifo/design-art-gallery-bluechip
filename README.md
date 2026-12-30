@@ -112,3 +112,13 @@ NORE は本デザイン研究のために作成した架空ギャラリーです
 
 このリポジトリはアートギャラリー・ペルソナシリーズ4作のうちの1つ。
 ナビゲーターページ: [デザインショールーム](https://design-showroom.riumu.net/)
+
+## ライセンス
+
+© 2026 torifo. All rights reserved.
+
+無断での利用・改変・再配布はできません。
+
+同梱の `SKILL.md` を手元のエージェントに読ませて、デザインの参考にすることはできます。
+
+写真は Unsplash のもので、[Unsplash License](https://unsplash.com/license) に従います。
